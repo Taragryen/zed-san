@@ -7,8 +7,9 @@ authors = ["xshizhao"]
 repository = "https://github.com/xshizhao/zed-san"
 
 [grammars.san]
-# Dev: load grammar from the local sibling directory in this monorepo.
-# Switch to `git = "..." rev = "..."` before publishing to the Zed extension registry.
-path = "grammars/tree-sitter-san"
+# Dev: load grammar from a local sibling git repo via file:// URL.
+# Switch to the GitHub URL before publishing to the Zed extension registry.
+repository = "file:///Users/xshizhao/projects/tree-sitter-san"
+rev = "b58d837a82628eb005868ef0d8a4552204cefe72"
 
 [language_servers]

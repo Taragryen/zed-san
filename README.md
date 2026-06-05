@@ -1,26 +1,26 @@
-# tree-sitter-san & zed-san — Zed 扩展 + tree-sitter 语法
+# zed-san — Zed 扩展（San.js 语言支持）
 
-monorepo：
-- `grammars/tree-sitter-san/` — `.san` 文件的 tree-sitter grammar（含 external scanner）
-- `languages/san/` + `extension.toml` — Zed 扩展配置、高亮 query、注入规则
+仓库布局：
+- 本仓库 `zed-san/` —— Zed 扩展配置 + 高亮 query
+- 配套 grammar 仓库 `tree-sitter-san/`（本地同级目录 `/Users/xshizhao/projects/tree-sitter-san`）—— `.san` 文件的 tree-sitter grammar
 
 ## 本地开发
 
-### 1. 生成 parser
+### 1. 在 grammar 仓库里生成 parser
 
 ```fish
-cd grammars/tree-sitter-san
-pnpm install                  # 装 tree-sitter-cli 到本目录 node_modules
+cd /Users/xshizhao/projects/tree-sitter-san
+pnpm install                   # 装 tree-sitter-cli 到本目录 node_modules
 pnpm exec tree-sitter generate # 产出 src/parser.c 和 src/grammar.json
 pnpm exec tree-sitter test     # 跑 test/corpus 下的样例
 ```
 
-`tree-sitter generate` 报错 = grammar.js 写错了（左递归、token 规则冲突等），这是最常见的失败点。
+每次改完 `grammar.js` 都要重新 `commit`，并把这边 `extension.toml` 里 `[grammars.san].rev` 同步成新 commit 的 SHA。否则 Zed 拉的是旧版本。
 
 ### 2. 在 Zed 里加载
 
-Zed → `cmd-shift-p` → `zed: install dev extension` → 选择仓库根目录 `zed-san/`。
-打开 `grammars/tree-sitter-san/examples/hello.san`，应该能看到：
+Zed → `cmd-shift-p` → `zed: install dev extension` → 选择本仓库根 `zed-san/`。
+打开 `/Users/xshizhao/projects/tree-sitter-san/examples/hello.san`，应该能看到：
 - `<template>` / `<script>` / `<style>` 标签名加粗（keyword 配色）
 - `s-if` / `s-for` / `s-on:keyup` 等指令以 builtin 函数色显示
 - `:disabled` / `@click` 中的 `:` `@` 单独着色
@@ -41,19 +41,20 @@ Zed → `cmd-shift-p` → `zed: install dev extension` → 选择仓库根目录
 
 ## 发布到 Zed extension registry
 
-发布前把 `extension.toml` 里的：
+发布前把 `extension.toml` 里：
 
 ```toml
 [grammars.san]
-path = "grammars/tree-sitter-san"
+repository = "file:///Users/xshizhao/projects/tree-sitter-san"
+rev = "<本地 commit-sha>"
 ```
 
 改为：
 
 ```toml
 [grammars.san]
-git = "https://github.com/<you>/tree-sitter-san"
+repository = "https://github.com/<你>/tree-sitter-san"
 rev = "<commit-sha>"
 ```
 
-并将 grammar 推送到独立的 GitHub repo（Zed registry 要求 grammar 必须能从 git 拉取）。
+并把 `tree-sitter-san` 仓库 push 到 GitHub（Zed registry 要求 grammar 可以从公开 git URL 拉取）。
