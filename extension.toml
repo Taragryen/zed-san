@@ -7,7 +7,5 @@ authors = ["xshizhao"]
 repository = "https://github.com/xshizhao/zed-san"
 
 [grammars.san]
-# Dev: load grammar from a local sibling git repo via file:// URL.
-# Switch to the GitHub URL before publishing to the Zed extension registry.
-repository = "file:///Users/xshizhao/projects/tree-sitter-san"
+repository = "https://github.com/Taragryen/tree-sitter-san"
 commit = "0efadd4ace7a529cd9a679735bac646ba120bfc1"
