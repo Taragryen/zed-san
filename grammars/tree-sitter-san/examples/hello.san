@@ -1,0 +1,45 @@
+<template>
+  <div class="todo-app">
+    <h1>{{ title }}</h1>
+
+    <input type="text" value="{= newItem =}" s-on:keyup="addItem" />
+
+    <ul>
+      <li s-for="item, index in items" s-class="{ done: item.done }">
+        <span s-on:click="toggle(index)">{{ item.text }}</span>
+        <button @click="remove(index)" :disabled="item.locked">×</button>
+      </li>
+    </ul>
+
+    <p s-if="items.length === 0">No items yet.</p>
+    <p s-else>{{ items.length }} item(s).</p>
+  </div>
+</template>
+
+<script>
+import san from 'san';
+
+export default san.defineComponent({
+  initData() {
+    return {
+      title: 'My Todos',
+      newItem: '',
+      items: [],
+    };
+  },
+  addItem(e) {
+    if (e.key !== 'Enter') return;
+    const text = this.data.get('newItem').trim();
+    if (text) this.data.push('items', { text, done: false });
+    this.data.set('newItem', '');
+  },
+  toggle(i)  { this.data.set(`items[${i}].done`, !this.data.get(`items[${i}].done`)); },
+  remove(i)  { this.data.removeAt('items', i); },
+});
+</script>
+
+<style>
+.todo-app { font-family: system-ui, sans-serif; max-width: 480px; margin: 2rem auto; }
+.todo-app li.done { text-decoration: line-through; opacity: 0.6; }
+.todo-app button  { margin-left: 8px; }
+</style>

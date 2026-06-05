@@ -1,0 +1,22 @@
+{
+  "name": "tree-sitter-san",
+  "version": "0.0.1",
+  "description": "Tree-sitter grammar for San.js single-file components",
+  "main": "bindings/node",
+  "keywords": [
+    "parser",
+    "tree-sitter",
+    "san",
+    "sanjs"
+  ],
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.24.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["tree-sitter-cli"]
+  }
+}

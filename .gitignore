@@ -1,0 +1,17 @@
+# Node / tree-sitter-cli
+node_modules/
+package-lock.json
+yarn.lock
+grammars/tree-sitter-san/build/
+grammars/tree-sitter-san/src/parser.c
+grammars/tree-sitter-san/src/grammar.json
+grammars/tree-sitter-san/src/node-types.json
+grammars/tree-sitter-san/src/tree_sitter/
+grammars/tree-sitter-san/bindings/
+
+# macOS
+.DS_Store
+
+# Editor / OS noise
+.vscode/
+.idea/

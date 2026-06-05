@@ -1,0 +1,21 @@
+name = "San"
+grammar = "san"
+path_suffixes = ["san"]
+
+# HTML-style line/block comments. Zed switches comment style based on cursor
+# context only when an injected language defines its own; we set the SFC
+# default to HTML comments here.
+line_comments = ["<!-- "]
+block_comment = ["<!-- ", " -->"]
+
+# Auto-close pairs. Each entry: (open, close, [optional] not_in scopes).
+brackets = [
+    { start = "<", end = ">", close = true, newline = true },
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["string"] },
+    { start = "'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
+]
+
+word_characters = ["-"]

@@ -1,0 +1,87 @@
+==================
+sfc with three blocks
+==================
+
+<template>
+  <div>{{ msg }}</div>
+</template>
+
+<script>
+export default { initData() { return { msg: 'hi' }; } };
+</script>
+
+<style>
+div { color: red; }
+</style>
+
+---
+
+(document
+  (template_block
+    (template_start_tag (tag_name))
+    (element
+      (start_tag (tag_name))
+      (interpolation (expression))
+      (end_tag (tag_name)))
+    (template_end_tag (tag_name)))
+  (script_block
+    (script_start_tag (tag_name))
+    (raw_script_text)
+    (script_end_tag (tag_name)))
+  (style_block
+    (style_start_tag (tag_name))
+    (raw_style_text)
+    (style_end_tag (tag_name))))
+
+==================
+s-if and shorthand attributes
+==================
+
+<template>
+  <button :disabled="loading" @click="submit" s-if="canSubmit">Go</button>
+</template>
+
+---
+
+(document
+  (template_block
+    (template_start_tag (tag_name))
+    (element
+      (start_tag
+        (tag_name)
+        (attribute
+          (shorthand_bind_attribute
+            (directive_marker)
+            (attribute_name)
+            (quoted_attribute_value (attribute_value))))
+        (attribute
+          (shorthand_on_attribute
+            (directive_marker)
+            (attribute_name)
+            (quoted_attribute_value (attribute_value))))
+        (attribute
+          (directive_attribute
+            (directive_name)
+            (quoted_attribute_value (attribute_value)))))
+      (text)
+      (end_tag (tag_name)))
+    (template_end_tag (tag_name))))
+
+==================
+two-way binding
+==================
+
+<template><input value="{= name =}" /></template>
+
+---
+
+(document
+  (template_block
+    (template_start_tag (tag_name))
+    (self_closing_element
+      (tag_name)
+      (attribute
+        (normal_attribute
+          (attribute_name)
+          (quoted_attribute_value (attribute_value)))))
+    (template_end_tag (tag_name))))

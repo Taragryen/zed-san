@@ -1,0 +1,14 @@
+id = "san"
+name = "San.js"
+description = "Syntax highlighting and language support for San.js (.san) single-file components"
+version = "0.0.1"
+schema_version = 1
+authors = ["xshizhao"]
+repository = "https://github.com/xshizhao/zed-san"
+
+[grammars.san]
+# Dev: load grammar from the local sibling directory in this monorepo.
+# Switch to `git = "..." rev = "..."` before publishing to the Zed extension registry.
+path = "grammars/tree-sitter-san"
+
+[language_servers]
