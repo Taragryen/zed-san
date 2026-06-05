@@ -3,6 +3,11 @@ node_modules/
 package-lock.json
 yarn.lock
 
+# Zed dev-extension working copies — Zed clones the grammar repo here when
+# installing this extension, and emits the compiled wasm next to it. Both
+# are user-machine artifacts, never source.
+grammars/
+
 # macOS
 .DS_Store
 

@@ -11,5 +11,3 @@ repository = "https://github.com/xshizhao/zed-san"
 # Switch to the GitHub URL before publishing to the Zed extension registry.
 repository = "file:///Users/xshizhao/projects/tree-sitter-san"
 commit = "15d3446f2da7129cd2385e5bbeaf9e9f903dade2"
-
-[language_servers]
