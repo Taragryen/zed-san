@@ -15,7 +15,7 @@ pnpm exec tree-sitter generate # 产出 src/parser.c 和 src/grammar.json
 pnpm exec tree-sitter test     # 跑 test/corpus 下的样例
 ```
 
-每次改完 `grammar.js` 都要重新 `commit`，并把这边 `extension.toml` 里 `[grammars.san].rev` 同步成新 commit 的 SHA。否则 Zed 拉的是旧版本。
+每次改完 `grammar.js` 都要重新 `commit`，并把这边 `extension.toml` 里 `[grammars.san].commit` 同步成新的 commit SHA。否则 Zed 拉的是旧版本。
 
 ### 2. 在 Zed 里加载
 
@@ -46,7 +46,7 @@ Zed → `cmd-shift-p` → `zed: install dev extension` → 选择本仓库根 `z
 ```toml
 [grammars.san]
 repository = "file:///Users/xshizhao/projects/tree-sitter-san"
-rev = "<本地 commit-sha>"
+commit = "<本地 commit-sha>"
 ```
 
 改为：
@@ -54,7 +54,7 @@ rev = "<本地 commit-sha>"
 ```toml
 [grammars.san]
 repository = "https://github.com/<你>/tree-sitter-san"
-rev = "<commit-sha>"
+commit = "<commit-sha>"
 ```
 
 并把 `tree-sitter-san` 仓库 push 到 GitHub（Zed registry 要求 grammar 可以从公开 git URL 拉取）。
